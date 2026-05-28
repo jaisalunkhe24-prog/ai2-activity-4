@@ -1,0 +1,48 @@
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Load the image
+image = cv2.imread('example.jpg')
+
+# Check if image loaded successfully
+if image is None:
+    print("Error: Image not found. Make sure 'example.jpg' is in the same folder.")
+else:
+    # Convert BGR to RGB
+    image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+
+    # Display Original Image
+    plt.imshow(image_rgb)
+    plt.title("Original Image")
+    plt.axis('off')
+    plt.show()
+
+    # Rotate the image by 45 degrees
+    (h, w) = image.shape[:2]
+    center = (w // 2, h // 2)
+
+    M = cv2.getRotationMatrix2D(center, 45, 1.0)
+    rotated = cv2.warpAffine(image, M, (w, h))
+
+    # Convert rotated image to RGB
+    rotated_rgb = cv2.cvtColor(rotated, cv2.COLOR_BGR2RGB)
+
+    # Display Rotated Image
+    plt.imshow(rotated_rgb)
+    plt.title("Rotated Image")
+    plt.axis('off')
+    plt.show()
+
+    # Increase brightness
+    brightness_matrix = np.ones(image.shape, dtype="uint8") * 50
+    brighter = cv2.add(image, brightness_matrix)
+
+    # Convert brighter image to RGB
+    brighter_rgb = cv2.cvtColor(brighter, cv2.COLOR_BGR2RGB)
+
+    # Display Brighter Image
+    plt.imshow(brighter_rgb)
+    plt.title("Brighter Image")
+    plt.axis('off')
+    plt.show()
